@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --primary-color: #6366f1;
+  --primary-hover: #4f46e5;
+  --bg-color: #0f172a;
+  --surface-color: #1e293b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+  --error-color: #ef4444;
+  --success-color: #10b981;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Base Auth Styling (Kept for Login/Register pages) */
+.auth-container {
+  @apply flex items-center justify-center min-h-screen p-4 bg-transparent;
+}
+
+.auth-card {
+  @apply bg-slate-800 p-8 rounded-2xl w-full max-w-md shadow-2xl border border-slate-700;
+  animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-header {
+  @apply text-center mb-8;
+}
+
+.auth-title {
+  @apply text-3xl font-bold mb-2 bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent;
+}
+
+.auth-subtitle {
+  @apply text-slate-400 text-sm;
+}
+
+.form-group {
+  @apply mb-5;
+}
+
+.form-label {
+  @apply block text-sm font-medium mb-2 text-slate-400;
+}
+
+.form-input {
+  @apply w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-lg text-white text-base transition-all;
+}
+
+.form-input:focus {
+  @apply outline-none border-indigo-500 ring-2 ring-indigo-500/20;
+}
+
+.btn-primary {
+  @apply w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg font-bold text-base transition-all flex justify-center items-center gap-2;
+}
+
+.btn-primary:disabled {
+  @apply opacity-60 cursor-not-allowed;
+}
+
+.auth-footer {
+  @apply mt-6 text-center text-sm text-slate-500;
+}
+
+.auth-link {
+  @apply text-indigo-400 font-semibold hover:underline;
+}
+
+.error-message {
+  @apply bg-rose-500/10 text-rose-500 border border-rose-500/20 px-4 py-3 rounded-lg mb-6 text-sm text-center;
+}
+
+.loader {
+  @apply border-2 border-white/10 border-b-white rounded-full w-5 h-5 animate-spin;
+}
+
+.app-loading {
+  @apply flex items-center justify-center h-screen bg-transparent text-slate-400;
+}
